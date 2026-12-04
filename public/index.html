@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="#home"><span>SD</span><strong>Server Dashboard</strong></a><nav id="primary-nav" aria-label="Navigasi utama"></nav><div class="header-actions"><button id="refresh" class="ghost" hidden>Perbarui</button><button id="logout" class="ghost" hidden>Keluar</button></div></header>
+  <main id="app"><section id="login" class="login panel"><p class="eyebrow">KONSOL ADMIN PRIVAT</p><h1>Masuk dashboard</h1><p>Gunakan password administrator server untuk melanjutkan.</p><form id="login-form"><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><button>Masuk</button><output></output></form></section></main>
+  <dialog id="project-dialog"><form id="project-form" method="dialog"><header><div><p class="eyebrow">NEW MANAGED PROJECT</p><h2>Deployment settings</h2></div><button type="button" class="icon-button close" aria-label="Close">×</button></header><p class="dialog-copy">Existing projects are managed safely from their detail page.</p><div class="form-grid"><label>Project name<input name="name" pattern="[a-z][a-z0-9-]{1,62}" placeholder="my-app" required></label><label>Public domain<input name="domain" placeholder="app.birrul.xyz" required></label><label class="wide">GitHub repository URL<input name="repoUrl" type="url" placeholder="https://github.com/owner/repo.git" required></label><label>Branch<input name="branch" value="main" required></label><label>Public Compose service<input name="service" value="app" required></label><label>Internal port<input name="port" type="number" value="3000" min="1" max="65535" required></label><label>Database<select name="database"><option value="none">No database</option><option value="shared" selected>Shared PostgreSQL, isolated</option><option value="dedicated">Dedicated PostgreSQL</option></select></label><label class="wide">Secret environment values<textarea name="environment" placeholder="KEY=value&#10;ANOTHER_SECRET=value"></textarea><small>Stored encrypted and never shown again.</small></label></div><footer><output></output><button type="submit">Save project</button></footer></form></dialog>
+  <dialog id="log-dialog"><form method="dialog"><header><div><p class="eyebrow">DEPLOYMENT ACTIVITY</p><h2 id="log-title">Logs</h2></div><button class="icon-button" aria-label="Close">×</button></header><pre id="log"></pre></form></dialog>
+  <dialog id="delete-dialog"><form id="delete-form" method="dialog"><header><div><p class="eyebrow">HAPUS PERMANEN</p><h2 id="delete-title">Hapus proyek</h2></div><button type="button" class="icon-button" data-action="close-delete" aria-label="Tutup">×</button></header><p class="dialog-copy">Aksi ini menghapus container, volume, image lokal, database yang dikelola dashboard, konfigurasi Nginx, sertifikat, source code, metadata, dan log.</p><p id="delete-preview" class="description"></p><label>Ketik nama proyek untuk konfirmasi<input id="delete-confirmation" name="confirmation" autocomplete="off" required></label><footer><output></output><button class="danger" type="submit">Hapus permanen</button></footer></form></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

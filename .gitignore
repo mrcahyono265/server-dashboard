@@ -1,0 +1,7 @@
+data/*.json
+data/*.enc
+data/*.log
+.env
+.env.save
+node_modules/
+.serena/

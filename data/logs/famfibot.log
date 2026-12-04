@@ -1,0 +1,6 @@
+[2026-11-01T03:34:21.465Z] docker compose -f compose.yaml stop
+ Container famfibot-api-1  Stopping
+ Container famfibot-api-1  Stopped
+ Container famfibot-postgres-1  Stopping
+ Container famfibot-postgres-1  Stopped
+

@@ -1,0 +1,39 @@
+[2026-11-01T00:34:00.884Z] docker compose -f docker-compose.yml stop
+ Container dashboard-analytics-web-1  Stopping
+ Container dashboard-analytics-web-1  Stopped
+ Container dashboard-analytics-api-1  Stopping
+ Container dashboard-analytics-api-1  Stopped
+ Container dashboard-analytics-db-1  Stopping
+ Container dashboard-analytics-db-1  Stopped
+
+[2026-11-01T03:53:12.782Z] docker compose -f docker-compose.yml down --volumes --remove-orphans --rmi local
+ Container dashboard-analytics-web-1  Stopping
+ Container dashboard-analytics-web-1  Stopped
+ Container dashboard-analytics-web-1  Removing
+ Container dashboard-analytics-web-1  Removed
+ Container dashboard-analytics-api-1  Stopping
+ Container dashboard-analytics-api-1  Stopped
+ Container dashboard-analytics-api-1  Removing
+ Container dashboard-analytics-api-1  Removed
+ Container dashboard-analytics-db-1  Stopping
+ Container dashboard-analytics-db-1  Stopped
+ Container dashboard-analytics-db-1  Removing
+ Container dashboard-analytics-db-1  Removed
+ Image dashboard-analytics-web:latest  Removing
+ Image dashboard-analytics-api:latest  Removing
+ Volume dashboard-analytics_uploads  Removing
+ Volume dashboard-analytics_pgdata  Removing
+ Network dashboard-analytics_analitics-net  Removing
+ Volume dashboard-analytics_uploads  Removed
+ Volume dashboard-analytics_pgdata  Removed
+ Network dashboard-analytics_analitics-net  Removed
+ Image dashboard-analytics-api:latest  Removed
+ Image dashboard-analytics-web:latest  Removed
+
+[2026-11-01T03:53:15.102Z] docker exec global-nginx nginx -t
+docker exited 1: 2026/11/01 03:53:15 [warn] 1063#1063: the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/conf.d/utc.birrul.xyz.conf:13
+nginx: [warn] the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/conf.d/utc.birrul.xyz.conf:13
+2026/11/01 03:53:15 [emerg] 1063#1063: host not found in upstream "famfibot-api" in /etc/nginx/conf.d/famfibot.birrul.xyz.conf:21
+nginx: [emerg] host not found in upstream "famfibot-api" in /etc/nginx/conf.d/famfibot.birrul.xyz.conf:21
+nginx: configuration file /etc/nginx/nginx.conf test failed
+
